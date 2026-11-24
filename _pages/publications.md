@@ -37,7 +37,7 @@ Sakly S, Conradi Smith G. **Modeling phase separation dynamics of SynGAP and PSD
 
 Kalajian EJ, Stettler MK, Conradi Smith GD, Del Negro CA. **&mu;-Opioid receptor signalling enhances Kir3 currents in glutamatergic preB<span class="kbd">ö</span>tzinger complex neurons in mice.** *The Journal of Physiology (London)* 604(17):7351-7374, 2026. [\[10.1113/JP291442\]](https://doi.org/10.1113/JP291442)
 
-Cooley AM, Schlutius C, Matthews M, Simmons E, Zheng X, Thomas D, Edger PP, Platts AE, LaFountain A, George L, Williams A, Hundley D, Conradi Smith GD, Yuan Y-W, Twyford A and Puzey JR. **Genetic architectures of floral pigment and patterning in hybrid monkeyflowers.** Under review at *Genetics*.
+Cooley AM, Simmons ESG, Matthews M, Schlutius C, Zheng CX, Thomas D, Edger PP, Platts AE, LaFountain AM, George L, Williams A, Hundley D, Conradi Smith G, Yuan Y-W, Twyford AD, and Puzey JR. **Genetic architectures of floral pigment and patterning in hybrid monkeyflowers.** *GENETICS*, 2026, iyag342. Advance Access November 23, 2026. [doi:10.1093/genetics/iyag342](https://doi.org/10.1093/genetics/iyag342).
 
 Borrus DS, Stettler MK, Grover CJ, Kalajian EJ, Gu J, Conradi Smith GD\*, Del Negro CA\*. **Inspiratory and sigh breathing rhythms depend on distinct cellular signaling mechanisms in the preB<span class="kbd">ö</span>tzinger complex.** *The Journal of Physiology (London)* 602:809-834, 2024. [\[10.1113/JP285582\]](https://physoc.onlinelibrary.wiley.com/doi/10.1113/JP285582) \*Contributed equally.
 
