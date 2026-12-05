@@ -386,7 +386,8 @@ Pre-edit Git state after fetch:
 
 ## 2026-12-05 Course blog links
 
-- Updated the Computational Neuroscience and Science & Authority links in `_pages/teaching.md` to their live public GitHub Pages blogs: `/computational-neuroscience-blog/` and `/science-and-authority-blog/`.
-- Updated the same two URL literals in the historical WordPress importer so they cannot reintroduce the old course destinations. Did not rerun the importer.
-- Confirmed the new public course destinations and reviewed the scoped Markdown/JavaScript diff; `git diff --check` passed. No local Jekyll build for these link-only changes, following this handoff.
-- Publication verification and linked-CV corrections are being completed in the same task. W&M faculty profiles and the 2023 News feature also have stale course links; their CMS sources are outside this repository.
+- Updated the Computational Neuroscience and Science & Authority links in `_pages/teaching.md` to their live public GitHub Pages blogs: `/computational-neuroscience-blog/` and `/science-and-authority-blog/`. Updated the same two URL literals in the historical importer without rerunning it.
+- Teaching commit `283f705` passed Pages run `47532144171`. Chrome followed both live links and verified the expected course URLs/titles. No local Jekyll build for these link-only changes.
+- Greg explicitly approved all three prepared CV link corrections. The private CV publishing workflow `47548490580` succeeded and published the stable full/mini PDFs in `e2962db`. The dated CV's hyperlink-only correction was published in `2ed3d96` and preserved by the later update.
+- Pages run `47548612621` succeeded. All three live PDFs returned HTTP 200 and matched their published Git blobs; page counts remain 27/4/26. Each contains both new course targets and neither old target. The dated copy retains identical text, metadata and rendering; live SHA-256 `3f09383d10d78493bf8cb67270a4e91dd054dd3679c08f70f941cabef16311cf`.
+- Neuroscience, Applied Science/CDSP and CAMS faculty profiles, plus the 2023 W&M News feature, need CMS editor corrections. The News article's expired custom domain now redirects to unrelated gambling content. Exact pages/current targets/replacements are in `.codex/course-link-audit.md`. No editor access is available here. CV publication is complete; university edits remain pending.
