@@ -383,3 +383,10 @@ Pre-edit Git state after fetch:
 
 - Added a signed voltage heatmap with time on the horizontal axis and position on both sides of the injection site on the vertical axis. Warm colors show depolarization, cool colors show hyperpolarization, and the color scale starts at ±10 mV and expands symmetrically for larger responses. Guides follow the playback cursor and selected probe. The model code remains identical. The source revision is `bfacd57040d13e340890ec6efe4eeffb44975234`.
 - Checked signed color mapping, bilateral symmetry, cursor updates, probe placement, and narrow layout. The standalone and public copies use identical scripts.
+
+## 2026-12-05 Course blog links
+
+- Updated the Computational Neuroscience and Science & Authority links in `_pages/teaching.md` to their live public GitHub Pages blogs: `/computational-neuroscience-blog/` and `/science-and-authority-blog/`.
+- Updated the same two URL literals in the historical WordPress importer so they cannot reintroduce the old course destinations. Did not rerun the importer.
+- Confirmed the new public course destinations and reviewed the scoped Markdown/JavaScript diff; `git diff --check` passed. No local Jekyll build for these link-only changes, following this handoff.
+- Publication verification and linked-CV corrections are being completed in the same task. W&M faculty profiles and the 2023 News feature also have stale course links; their CMS sources are outside this repository.

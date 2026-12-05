@@ -10,9 +10,9 @@ author_profile: true
 
 - [Cellular Biophysics and Modeling course](https://gregconradismith.github.io/cellular-biophysics-and-modeling/): Course materials that connect the textbook to model construction, analysis, and simulation.
 
-- [Computational Neuroscience](https://apsc450computationalneuroscience.wordpress.com/): Applied mathematical modeling of neurons and neural circuits, including conductance-based models, reduced models, and computational experiments.
+- [Computational Neuroscience](https://gregconradismith.github.io/computational-neuroscience-blog/): Applied mathematical modeling of neurons and neural circuits, including conductance-based models, reduced models, and computational experiments.
 
-- [Science & Authority](https://scienceauthority.wordpress.com/): A seminar on scientific knowledge, trust, expertise, uncertainty, and the social authority of science.
+- [Science & Authority](https://gregconradismith.github.io/science-and-authority-blog/): A seminar on scientific knowledge, trust, expertise, uncertainty, and the social authority of science.
 
 ### Course review crossword
 
