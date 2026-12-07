@@ -35,3 +35,9 @@ author_profile: true
 <img src="{{ '/images/cshl-ccb-course.jpeg' | relative_url }}" alt="Participants in the Cold Spring Harbor Laboratory Computational Cell Biology summer school" loading="lazy" width="1024" height="683">
 <figcaption>The CSHL CCB Course was an intensive three-week event involving about 24 graduate students and 20 lecturers. The summer school impacted many domestic and international graduate students, post-docs, and junior faculty. Each year, 1-4 W&amp;M undergraduates audited the summer school with support from my NSF grants or the CSUMS and HHMI programs.</figcaption>
 </figure>
+
+### Biomathematics at William & Mary
+
+[Almost Like Magic (PDF)]({{ '/files/ideation-2011-almost-like-magic.pdf' | relative_url }}), by Joseph McClain, *Ideation*, Fall 2011, pp. 6-9, profiles William & Mary's Biomathematics Initiative and its integration of mathematical modeling, undergraduate research, and life-science education.
+
+[Full issue online at William & Mary (PDF)](https://media.wm.edu/content/wm/ideation/2011-fall-ideation.pdf#page=6).
