@@ -1,5 +1,13 @@
 # Codex Handoff
 
+## Neural-integrator simulator publication — December 8, 2026
+
+Greg approved a CN feedback-and-memory browser simulator, and explicitly requested that new lesson resources appear in a separate section preserving the current/original lesson. New app: `/simulations/neural-integrator-simulator/`; editable canonical source is `simulations/neural-integrator-simulator/`. The source commit is `a6e52fb2bd73723191966bb2b620a10135c3734c`; this following integration records it in provenance and adds the simulation catalogue entry and CI checks. The clean local checkout was first fast-forwarded from `c74caa1` to `d9b1f21`; earlier site/CV changes are preserved.
+
+Verification: 233 numerical checks and 97 controller/export/markup checks pass. Independent direct-matrix RK4 probes across 45 cases agreed within 5.71e-13; 81 pulse-partition cases also passed. Actual desktop and 390-pixel phone previews showed clear plots and no horizontal overflow. Browser tests checked default pulse/100-second decay, exact-neutral retention, along/across perturbations, state-preserving presets, native numeric entry, live Run/Pause, explicit unstable safety stop, restart, CSV/PNG export controls and no console errors. Export handlers completed without resetting the state; downloaded bytes were not separately inspected. No Blackboard announcement was requested. Existing handoff instruction against invoking local Jekyll remains honored; publication is verified by the production Pages build, then live asset comparison.
+
+The public CN lesson is in its separate canonical repository `~/Git/apsc450-computational-neuroscience-blog`. It links this app from Additional resources alongside three approved optional papers. Private instructor research and transfer records belong in `~/Git/apsc450-computational-neuroscience-private`, not this public site. Publication/deployment status should be checked using the exact integration SHA after pulling; no force push is authorized.
+
 Date: 2026-11-05
 
 Repo: `gregconradismith.github.io`
