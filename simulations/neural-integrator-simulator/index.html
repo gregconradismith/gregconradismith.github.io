@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Explore feedback, leak and slow memory in a two-unit neural-integrator model.">
+  <title>Neural Integrator · Feedback &amp; Memory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app-shell">
+  <header class="page-header">
+    <div><p class="eyebrow">Computational Neuroscience · APSC 450</p><h1>Feedback &amp; memory</h1><p class="subtitle">How can 5-ms units retain a state for 50 seconds?</p></div>
+    <a class="back-link" href="https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/oculomotor-system/">← Neural integrators lesson</a>
+  </header>
+
+  <section class="controls" aria-label="Simulation controls">
+    <div class="control-card">
+      <h2><span class="step-number">1</span> Choose feedback</h2>
+      <label for="preset">Feedback preset</label>
+      <select id="preset"><option value="near">Nearly ideal · lesson settings</option><option value="leaky">Leaky · shorter memory</option><option value="neutral">Exact balance · neutral</option><option value="unstable">Too much feedback · growth</option><option value="custom" disabled>Custom feedback</option></select>
+      <div class="field-pair"><div><label for="feedback">Mutual coupling, <var>w</var></label><input id="feedback" type="number" min="1.9" max="2.1" step="0.0001" value="1.9999"></div><div><label for="tau">Intrinsic <var>τ</var> (ms)</label><input id="tau" type="number" min="1" max="100" step="1" value="5"></div></div>
+      <p id="regime" class="regime" aria-live="polite">Nearly ideal: 50-s retention</p>
+      <p class="hint">Fixed gains: <var>w</var><sub>s</sub> = 1, <var>v</var><sub>s</sub> = 1, <var>v</var> = 0.9. Feedback changes preserve the current state and history.</p>
+    </div>
+
+    <div class="control-card">
+      <h2><span class="step-number">2</span> Apply input</h2>
+      <div class="field-pair"><div><label for="pulseAmplitude">Pulse amplitude</label><input id="pulseAmplitude" type="number" min="0.1" max="5" step="0.1" value="1"></div><div><label for="pulseDuration">Duration (ms)</label><input id="pulseDuration" type="number" min="1" max="1000" step="1" value="20"></div></div>
+      <div class="button-row"><button id="positive" class="pulse-positive">+ Pulse</button><button id="negative" class="pulse-negative">− Pulse</button><button id="cancelPulse">Input off</button></div>
+      <p class="hint">Pulses drive <var>u</var><sub>1</sub> = <var>u</var> and <var>u</var><sub>2</sub> = −<var>u</var>. Apply a pulse, then run or advance the model.</p>
+      <div class="perturbations"><label for="perturbAmount">State perturbation</label><input id="perturbAmount" type="number" min="0.01" max="2" step="0.01" value="0.2"><button id="along">Along difference</button><button id="across">Across difference</button></div>
+    </div>
+
+    <div class="control-card">
+      <h2><span class="step-number">3</span> Observe dynamics</h2>
+      <div class="field-pair"><div><label for="window">Time window</label><select id="window"><option value="300">300 ms · short</option><option value="3000">3 seconds</option><option value="100000">100 seconds · long</option><option value="300000">300 seconds</option></select></div><div><label for="speed">Playback speed</label><select id="speed"><option value="0.001">0.001×</option><option value="0.01" selected>0.01×</option><option value="0.1">0.1×</option><option value="1">1×</option><option value="10">10×</option><option value="100">100×</option></select></div></div>
+      <div class="button-row"><button id="play" class="primary-button">Run</button><button id="restart">Restart trajectory</button></div>
+      <div class="button-row"><button id="advanceShort">Advance 100 ms</button><button id="advanceLong">Advance 10 s</button></div>
+      <p class="hint">Playback changes model time per second of viewing. Advancing 10 s opens the long view. Restart keeps your parameter choices.</p>
+    </div>
+  </section>
+
+  <section class="readout" aria-label="Current numerical state">
+    <div><span>Model time</span><output id="clock">0 ms</output></div><div><span><var>x</var><sub>1</sub></span><output id="x1Value">0</output></div><div><span><var>x</var><sub>2</sub></span><output id="x2Value">0</output></div><div><span>Difference, <var>d</var></span><output id="differenceValue">0</output></div><div><span>Sum, <var>s</var></span><output id="sumValue">0</output></div><div><span>Input, <var>u</var></span><output id="inputValue">0</output></div>
+  </section>
+  <p id="status" class="status" role="status">Paused. Apply a pulse, then run or advance.</p>
+
+  <div class="plot-layout">
+    <section class="panel phase-panel" aria-labelledby="phaseTitle">
+      <div class="panel-heading"><h2 id="phaseTitle">State space</h2><span>signed coordinates</span></div>
+      <canvas id="phase" width="700" height="480" aria-label="Phase plane: x1 horizontally, x2 vertically; current state, trajectory, and instantaneous direction field.">Phase-plane graph. Use the numerical state summary above for current values.</canvas>
+      <div class="legend"><span class="trajectory">━ Trajectory · ● current state</span><span class="difference">┄ Difference direction</span><span class="sum">┈ Sum direction</span></div>
+      <p class="hint" id="fieldNote">Arrows show the instantaneous direction under the current input and parameters; lengths do not show speed.</p>
+      <div class="circuit">
+        <svg viewBox="0 0 400 175" role="img" aria-labelledby="circuitTitle circuitDescription"><title id="circuitTitle">Signed two-unit model</title><desc id="circuitDescription">The two units have opposed net drives, self decay with coefficient minus the quantity one plus ws, and mutual coupling minus w.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7Z" fill="currentColor"/></marker></defs><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M137 73 Q200 20 263 73" marker-end="url(#arrow)"/><path d="M263 111 Q200 164 137 111" marker-end="url(#arrow)"/><path d="M95 22 V57" marker-end="url(#arrow)"/><path d="M305 22 V57" marker-end="url(#arrow)"/></g><circle cx="95" cy="92" r="36" fill="#e8edf8" stroke="#28549b" stroke-width="2"/><circle cx="305" cy="92" r="36" fill="#f8e8e1" stroke="#b44b2b" stroke-width="2"/><g text-anchor="middle" fill="currentColor" font-family="system-ui,sans-serif"><text x="95" y="100" font-size="25">x₁</text><text x="305" y="100" font-size="25">x₂</text><text x="200" y="43" font-size="15">−w</text><text x="200" y="155" font-size="15">−w</text><text x="95" y="16" font-size="13">+(vₛ − v)u</text><text x="305" y="16" font-size="13">−(vₛ − v)u</text><text x="95" y="153" font-size="13">self: −(1 + wₛ)</text><text x="305" y="153" font-size="13">self: −(1 + wₛ)</text></g></svg>
+      </div>
+      <p class="hint">A diagram of the equations, rather than literal firing rates. Negative coordinates represent signed deviations.</p>
+    </section>
+
+    <section class="panel traces-panel" aria-labelledby="tracesTitle">
+      <div class="panel-heading"><h2 id="tracesTitle">History</h2><span id="windowNote">last 300 ms</span></div>
+      <div class="trace-heading"><h3>Unit states</h3><div class="legend"><span class="x1">━ <var>x</var><sub>1</sub></span><span class="x2">┄ <var>x</var><sub>2</sub></span></div></div>
+      <canvas id="states" width="900" height="300" aria-label="Unit states versus time: x1 solid blue, x2 dashed orange.">Unit-state history graph.</canvas>
+      <div class="trace-heading"><h3>Two dynamical modes</h3><div class="legend"><span class="difference">━ <var>d</var> = <var>x</var><sub>1</sub> − <var>x</var><sub>2</sub></span><span class="sum">┄ <var>s</var> = <var>x</var><sub>1</sub> + <var>x</var><sub>2</sub></span></div></div>
+      <canvas id="modes" width="900" height="270" aria-label="Difference mode, solid purple, and sum mode, dashed green, versus time.">Mode history graph.</canvas>
+      <div class="trace-heading"><h3>Opposed input</h3><span><var>u</var><sub>1</sub> = <var>u</var>, <var>u</var><sub>2</sub> = −<var>u</var></span></div>
+      <canvas id="input" width="900" height="190" aria-label="Input u versus time; the second unit's input has opposite sign.">Input history graph.</canvas>
+      <div class="export-row"><button id="export">Export CSV</button><button id="snapshot">Download PNG</button><span class="hint">Exports capture the visible window and current settings.</span></div>
+    </section>
+  </div>
+
+  <section class="teaching panel" aria-labelledby="tryTitle">
+    <h2 id="tryTitle">Three experiments</h2>
+    <ol><li><strong>Predict, then pulse.</strong> With the lesson settings, apply + Pulse and advance 100 ms. Why is the difference retained even though each unit has a 5-ms intrinsic time constant?</li><li><strong>Test a flat-looking trace.</strong> Advance 10 s repeatedly. Compare leaky, nearly ideal and exact balance, restarting and applying the same pulse each time. A flat 300-ms trace does not establish exact integration.</li><li><strong>Perturb in two directions.</strong> Turn input off. Compare “Along difference” (<var>x</var><sub>1</sub> + <var>a</var>, <var>x</var><sub>2</sub> − <var>a</var>) with “Across difference” (<var>x</var><sub>1</sub> + <var>a</var>, <var>x</var><sub>2</sub> + <var>a</var>). Which change persists? Use the short view and slow playback to see the fast sum mode.</li></ol>
+  </section>
+
+  <details class="panel model-notes"><summary>Equations, timescales &amp; assumptions</summary><div class="model-content">
+    <p>The lesson's linear opponent model is driven by opposed inputs <var>u</var><sub>1</sub> = <var>u</var> and <var>u</var><sub>2</sub> = −<var>u</var>:</p>
+    <p class="equation"><var>τx</var><sub>1</sub>′ = −(1 + <var>w</var><sub>s</sub>)<var>x</var><sub>1</sub> − <var>wx</var><sub>2</sub> + (<var>v</var><sub>s</sub> − <var>v</var>)<var>u</var></p>
+    <p class="equation"><var>τx</var><sub>2</sub>′ = −<var>wx</var><sub>1</sub> − (1 + <var>w</var><sub>s</sub>)<var>x</var><sub>2</sub> − (<var>v</var><sub>s</sub> − <var>v</var>)<var>u</var></p>
+    <p>Adding and subtracting gives a fast sum mode and a slow difference mode:</p>
+    <p class="equation"><var>τs</var>′ = −(1 + <var>w</var><sub>s</sub> + <var>w</var>)<var>s</var></p>
+    <p class="equation"><var>τd</var>′ = −(1 + <var>w</var><sub>s</sub> − <var>w</var>)<var>d</var> + 2(<var>v</var><sub>s</sub> − <var>v</var>)<var>u</var></p>
+    <p>When <var>ε</var> = 1 + <var>w</var><sub>s</sub> − <var>w</var> is positive, the input-free difference decays with <var>τ</var><sub>ret</sub> = <var>τ</var>/<var>ε</var>. With the lesson settings, this is 5/0.0001 = 50,000 ms = 50 s, while the sum decays in about 1.25 ms. At <var>ε</var> = 0 the difference is neutral. At negative <var>ε</var> it grows; the linear model has no saturation.</p>
+    <p>Time and <var>τ</var> are in milliseconds. States and inputs use compatible arbitrary units; gains are dimensionless. Signed states are deviations, not negative firing rates, and are not calibrated to eye position in degrees. No noise or biological parameter fitting is included.</p>
+    <p>Between input and parameter changes, the simulator advances the two linear modes with their exact exponential solutions. Playback speed changes viewing speed rather than the equations. Direction arrows use the current drive and parameters, while historical trajectories can include earlier settings.</p>
+  </div></details>
+  <footer><a href="https://gregconradismith.github.io/apsc450-computational-neuroscience-blog/oculomotor-system/">Return to Neural integrators</a><a href="../provenance.json">Simulation provenance</a><span>Greg Conradi Smith · William &amp; Mary</span></footer>
+</main>
+<script src="model.js"></script><script src="session.js"></script><script src="app.js"></script>
+</body></html>
