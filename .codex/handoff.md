@@ -6,12 +6,6 @@ Repo: `gregconradismith.github.io`
 
 Branch: `main`
 
-## 2026-11-19 Course review crossword on Teaching
-
-- Added the approved two-answer crossword PNG between Courses and Materials and Interactive Models on `/teaching/`, under Course review crossword. Clicking the preview opens the full 1800 by 1391 image.
-- The caption is exactly "NSCI/APSC 351 course review crossword." The image is an exact copy of the NSCI 351 version with VOLTAGECLAMP and PHASEPLANE provided, with descriptive alt text and the existing responsive figure styling.
-- Published in `ffb5b6bf4c94e355c224502ea9ab8f493214e467`. GitHub Pages run `44583171238` succeeded. Source/front-matter checks, the rendered live page, image-link navigation, exact caption and public PNG byte equality were verified. PNG SHA-256 is `3d2be3631d53413982efccb804cd0186ca30863930c22821ab278ea92abc8d60`. No local Jekyll build was run under the existing handoff instruction. No remaining publication work or blockers.
-
 <!-- codex-transfer-snapshot:start -->
 ## 2026-06-22 Computer Transfer Snapshot
 
@@ -353,41 +347,9 @@ Pre-edit Git state after fetch:
 - Corrected the Parking functions cover date to `2025 September 12` in the public PDF by updating the embedded vector glyph and its local shadow. The title-slide change is confined to the corrected digit and shadow, and slides 2–44 render identically. Text extraction, PDF metadata, source hashes, link placement, and `git diff --check` verified.
 - Publication commit `9d25c55b796f76fac06067ef703e07f520a769e4` deployed successfully in [GitHub Pages run 42845986177](https://github.com/gregconradismith/gregconradismith.github.io/actions/runs/42845986177). Verified the canonical Talks page shows each new link under its correct abstract, all four PDF downloads returned HTTP 200 and matched the reviewed bytes, and the live Parking functions PDF extracts `2025 September 12`. Corrected Parking functions SHA-256 `5afee7c467e915833c19d1a5cfe9a134c782c840bb51abdbc438b8125fe24795`. No remaining work or blockers.
 
-## 2026-11-17 Action potential propagation simulator
 
-- Added the standalone Hodgkin–Huxley cable simulator at `/simulations/action-potential-propagation/` and listed it under Dynamical systems and excitable cells. The public source commit `8d16f086d71a7ddf6d6c85d5a0855f5c20b8e79b` contains the original HTML. The integrated copy adds academic-site navigation, and the catalogue and provenance record link to the new app and its source.
-- Source inspection confirmed identical model and UI scripts in the original and integrated copies. Offline Chrome verified the two plots, Play/Pause, keyboard scrubbing, geometry and probe controls, and the default conduction speed of 18.7 m/s. The site uses the existing GitHub Pages build and nested URL. No local Jekyll build was run.
+## 2026-12-08 Science & Authority repository and Pages URLs
 
-### Repeat stimulation and periodic boundaries
-
-- The simulator now accepts exact axon lengths from 10 to 40 cm and can deliver multiple 0.5 ms pulses on a continuous Hodgkin–Huxley state. Playback and scrubbing use bounded voltage history. Stimulate applies at the latest simulated time, while changes to geometry or boundary conditions start at rest. The periodic toggle joins the endpoint cells. First-spike speed is reported only when both probes can measure the same front before a second pulse.
-- Numerical checks preserved the sealed-cable benchmark and confirmed periodic propagation, collision of the fronts, refractory failure of an early repeat, propagation after recovery, and stable behavior at the geometry extremes. Offline Chrome checks covered the new controls, keyboard and touch interaction, replay history, and layout down to 320 px. The public source revision is `09145d12a293e0693f0bc3cc2f93a72e26be14f0`.
-
-### One-way launch and saltatory propagation
-
-- Periodic mode now offers **Stimulate one way**. A temporary upstream shunt suppresses the reverse wave during launch while keeping the endpoint coupling periodic. After the shunt releases, a lap readout counts forward passages at the join. The ordinary stimulus on a ring still launches two fronts. For a first one-way launch, both probes can measure the same front even when B is beyond the midpoint.
-- **Myelinated (saltatory)** uses Hodgkin–Huxley active membrane at visible, enlarged nodes, with lower capacitance and leak in the passive internodes. Recording sites snap to nodes. Axon type, length, diameter, and boundary changes start a fresh run. The public source revision is `4cf035b6ecd04a6254d45b36a06fdf6df4d865f9`.
-- Numerical checks confirmed successive node activation and repeated laps in both axon types at default and extreme geometries. At the default geometry, the mature lap period is about 12.87 ms without myelin and 10.76 ms with myelin. Refining the myelinated cable grid retained the same sequence and lap timing. Offline Chrome passed both modes, ordinary and one-way stimulation, node selection, and layout down to 320 px. The standalone and hosted copies have identical model and UI scripts.
-
-### Paired pulses and space–time plot
-
-- **Stimulate twice** schedules a second ordinary pulse on the model clock. The interval is entered in milliseconds between pulse onsets. Pause and historical playback leave the schedule intact, while reset discards it. At default sealed geometry, 1 ms gives one propagated spike in both axon types and 8 ms gives two.
-- The collapsible **Space–time plot** displays the voltage history with time along the horizontal axis, distance along the vertical axis, the pulse onsets, and the playback cursor. In a ring, a forward track reaching the top reappears at the bottom. The plot uses the same bounded voltage samples as the other views. The full public source is `265c4ae3060a42c9f4ae844b15d872c218bbc2de`.
-
-## 2026-11-17 Passive cable equation simulator
-
-- Added an offline-capable teaching simulator at `/simulations/passive-cable-equation/` under Biophysics and qualitative reasoning. The finite sealed cable supports a signed central current pulse and conductance-driven EPSP/IPSP inputs. The probe, geometry, attenuation curve, finite-cable steady reference, voltage traces, spatial snapshot, and peak readings expose passive spread. The public standalone source is `150f7b8cf8285506e4b30a4d25fa1e0a47734aa7`.
-- Numerical checks verified symmetry, linear scaling for injected current, polarity and driving-force scaling for the EPSP/IPSP, convergence, and agreement with the analytical steady solution. Offline Chrome passed all three modes, geometry and probe changes, keyboard playback and scrub, and 320–1280 px layout. The web copy adds only academic navigation and the existing favicon.
-
-### Passive cable space–time plot
-
-- Added a signed voltage heatmap with time on the horizontal axis and position on both sides of the injection site on the vertical axis. Warm colors show depolarization, cool colors show hyperpolarization, and the color scale starts at ±10 mV and expands symmetrically for larger responses. Guides follow the playback cursor and selected probe. The model code remains identical. The source revision is `bfacd57040d13e340890ec6efe4eeffb44975234`.
-- Checked signed color mapping, bilateral symmetry, cursor updates, probe placement, and narrow layout. The standalone and public copies use identical scripts.
-
-## 2026-12-05 Course blog links
-
-- Updated the Computational Neuroscience and Science & Authority links in `_pages/teaching.md` to their live public GitHub Pages blogs: `/computational-neuroscience-blog/` and `/science-and-authority-blog/`. Updated the same two URL literals in the historical importer without rerunning it.
-- Teaching commit `283f705` passed Pages run `47532144171`. Chrome followed both live links and verified the expected course URLs/titles. No local Jekyll build for these link-only changes.
-- Greg explicitly approved all three prepared CV link corrections. The private CV publishing workflow `47548490580` succeeded and published the stable full/mini PDFs in `e2962db`. The dated CV's hyperlink-only correction was published in `2ed3d96` and preserved by the later update.
-- Pages run `47548612621` succeeded. All three live PDFs returned HTTP 200 and matched their published Git blobs; page counts remain 27/4/26. Each contains both new course targets and neither old target. The dated copy retains identical text, metadata and rendering; live SHA-256 `3f09383d10d78493bf8cb67270a4e91dd054dd3679c08f70f941cabef16311cf`.
-- Neuroscience, Applied Science/CDSP and CAMS faculty profiles, plus the 2023 W&M News feature, need CMS editor corrections. The News article's expired custom domain now redirects to unrelated gambling content. Exact pages/current targets/replacements are in `.codex/course-link-audit.md`. No editor access is available here. CV publication is complete; university edits remain pending.
+- GitHub repositories are now `apsc453-science-and-authority-blog` (public) and `apsc453-science-and-authority-private` (private); both local origins use the new remotes. The local clone folders retain their previously specified names under `~/Git/`.
+- The public site now uses `https://gregconradismith.github.io/apsc453-science-and-authority-blog/`. The former project Pages path returns HTTP 404; the renamed home page, readings page, Medawar/Goodstein Connection, and `.nojekyll` return HTTP 200. GitHub Actions build, site check, and deployment passed in run 48127531497.
+- Updated `_pages/teaching.md` and its historical importer URL to the renamed public site. The academic website publishes through its existing GitHub Pages Actions workflow.

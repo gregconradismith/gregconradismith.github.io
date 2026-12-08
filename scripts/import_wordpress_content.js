@@ -299,7 +299,7 @@ const teachingContent = `${frontMatter({
 - [Cellular Biophysics and Modeling book](https://doi.org/10.1017/9780511793905)
 - [Cellular Biophysics and Modeling course](https://gregconradismith.github.io/cellular-biophysics-and-modeling/)
 - [Computational Neuroscience](https://gregconradismith.github.io/computational-neuroscience-blog/)
-- [Science & Authority](https://gregconradismith.github.io/science-and-authority-blog/)
+- [Science & Authority](https://gregconradismith.github.io/apsc453-science-and-authority-blog/)
 - [Matroids one-page PDF](https://gregconradismith.wordpress.com/wp-content/uploads/2023/01/matroids_onepage.pdf)
 
 ${convert(page("cshl-summer-school").content, "gfm")}`;

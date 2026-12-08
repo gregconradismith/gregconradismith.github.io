@@ -12,7 +12,7 @@ author_profile: true
 
 - [Computational Neuroscience](https://gregconradismith.github.io/computational-neuroscience-blog/): Applied mathematical modeling of neurons and neural circuits, including conductance-based models, reduced models, and computational experiments.
 
-- [Science & Authority](https://gregconradismith.github.io/science-and-authority-blog/): A seminar on scientific knowledge, trust, expertise, uncertainty, and the social authority of science.
+- [Science & Authority](https://gregconradismith.github.io/apsc453-science-and-authority-blog/): A seminar on scientific knowledge, trust, expertise, uncertainty, and the social authority of science.
 
 ### Course review crossword
 
