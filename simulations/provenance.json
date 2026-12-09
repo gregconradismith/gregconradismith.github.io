@@ -78,5 +78,13 @@
     "first_published": "2026-11-17",
     "previous_source_commit": "150f7b8cf8285506e4b30a4d25fa1e0a47734aa7",
     "updated": "2026-11-17"
+  },
+  {
+    "repository": "neural-integrator-simulator",
+    "commit": "a6e52fb2bd73723191966bb2b620a10135c3734c",
+    "license": "No simulator license declared; the website theme license does not grant additional rights.",
+    "source_repository": "gregconradismith/gregconradismith.github.io",
+    "source_path": "simulations/neural-integrator-simulator",
+    "first_published": "2026-12-08"
   }
 ]

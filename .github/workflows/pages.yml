@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Check out website source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Verify neural integrator model and controls
+        run: |
+          node simulations/neural-integrator-simulator/verify.cjs
+          node simulations/neural-integrator-simulator/verify-interaction.cjs
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       # Preserve the Jekyll builder used by the previous generated Pages workflow.
