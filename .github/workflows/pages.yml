@@ -25,6 +25,8 @@ jobs:
         run: |
           node simulations/neural-integrator-simulator/verify.cjs
           node simulations/neural-integrator-simulator/verify-interaction.cjs
+      - name: Verify retired course-link compatibility
+        run: node scripts/check_legacy_course_redirect.cjs
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       # Preserve the Jekyll builder used by the previous generated Pages workflow.
