@@ -14,6 +14,12 @@ Repo: `gregconradismith.github.io`
 
 Branch: `main`
 
+## 2026-11-19 Course review crossword on Teaching
+
+- Added the approved two-answer crossword PNG between Courses and Materials and Interactive Models on `/teaching/`, under Course review crossword. Clicking the preview opens the full 1800 by 1391 image.
+- The caption is exactly "NSCI/APSC 351 course review crossword." The image is an exact copy of the NSCI 351 version with VOLTAGECLAMP and PHASEPLANE provided, with descriptive alt text and the existing responsive figure styling.
+- Published in `ffb5b6bf4c94e355c224502ea9ab8f493214e467`. GitHub Pages run `44583171238` succeeded. Source/front-matter checks, the rendered live page, image-link navigation, exact caption and public PNG byte equality were verified. PNG SHA-256 is `3d2be3631d53413982efccb804cd0186ca30863930c22821ab278ea92abc8d60`. No local Jekyll build was run under the existing handoff instruction. No remaining publication work or blockers.
+
 <!-- codex-transfer-snapshot:start -->
 ## 2026-06-22 Computer Transfer Snapshot
 
@@ -354,6 +360,78 @@ Pre-edit Git state after fetch:
 - Added Slides (PDF) links below the abstracts for Parking functions, the Cahn-Hilliard seminar, Epistemic networks for the misinformation age, and Genetic algebras. Published the full 41-slide Cahn-Hilliard deck and the 25-slide Epistemic networks and 45-slide Genetic algebras decks as exact copies under `files/talks/`.
 - Corrected the Parking functions cover date to `2025 September 12` in the public PDF by updating the embedded vector glyph and its local shadow. The title-slide change is confined to the corrected digit and shadow, and slides 2–44 render identically. Text extraction, PDF metadata, source hashes, link placement, and `git diff --check` verified.
 - Publication commit `9d25c55b796f76fac06067ef703e07f520a769e4` deployed successfully in [GitHub Pages run 42845986177](https://github.com/gregconradismith/gregconradismith.github.io/actions/runs/42845986177). Verified the canonical Talks page shows each new link under its correct abstract, all four PDF downloads returned HTTP 200 and matched the reviewed bytes, and the live Parking functions PDF extracts `2025 September 12`. Corrected Parking functions SHA-256 `5afee7c467e915833c19d1a5cfe9a134c782c840bb51abdbc438b8125fe24795`. No remaining work or blockers.
+
+## 2026-11-17 Action potential propagation simulator
+
+- Added the standalone Hodgkin–Huxley cable simulator at `/simulations/action-potential-propagation/` and listed it under Dynamical systems and excitable cells. The public source commit `8d16f086d71a7ddf6d6c85d5a0855f5c20b8e79b` contains the original HTML. The integrated copy adds academic-site navigation, and the catalogue and provenance record link to the new app and its source.
+- Source inspection confirmed identical model and UI scripts in the original and integrated copies. Offline Chrome verified the two plots, Play/Pause, keyboard scrubbing, geometry and probe controls, and the default conduction speed of 18.7 m/s. The site uses the existing GitHub Pages build and nested URL. No local Jekyll build was run.
+- Published the app and academic icon in commit `49a6b1fd1a400b7ab443d8d89c55d1c9a8ca6e35`. GitHub Pages run `44084926218` succeeded. Followed the live catalogue link in Chrome and verified Play/Pause, a recording-site change, and return/provenance navigation. The final live HTML and icon matched the reviewed files.
+
+### Repeat stimulation and periodic boundaries
+
+- The simulator now accepts exact axon lengths from 10 to 40 cm and can deliver multiple 0.5 ms pulses on a continuous Hodgkin–Huxley state. Playback and scrubbing use bounded voltage history. Stimulate applies at the latest simulated time, while changes to geometry or boundary conditions start at rest. The periodic toggle joins the endpoint cells. First-spike speed is reported only when both probes can measure the same front before a second pulse.
+- Numerical checks preserved the sealed-cable benchmark and confirmed periodic propagation, collision of the fronts, refractory failure of an early repeat, propagation after recovery, and stable behavior at the geometry extremes. Offline Chrome checks covered the new controls, keyboard and touch interaction, replay history, and layout down to 320 px. The public source revision is `09145d12a293e0693f0bc3cc2f93a72e26be14f0`.
+- Published in `fa6ed62abff2883664a018ac2ed83410e8e15c27`. Pages run `44087760448` succeeded. The catalogue entry and canonical simulator URL serve the upgraded version, and the live app bytes match the reviewed source.
+
+### One-way launch and saltatory propagation
+
+- Periodic mode now offers **Stimulate one way**. A temporary upstream shunt suppresses the reverse wave during launch while keeping the endpoint coupling periodic. After the shunt releases, a lap readout counts forward passages at the join. The ordinary stimulus on a ring still launches two fronts. For a first one-way launch, both probes can measure the same front even when B is beyond the midpoint.
+- **Myelinated (saltatory)** uses Hodgkin–Huxley active membrane at visible, enlarged nodes, with lower capacitance and leak in the passive internodes. Recording sites snap to nodes. Axon type, length, diameter, and boundary changes start a fresh run. The public source revision is `4cf035b6ecd04a6254d45b36a06fdf6df4d865f9`.
+- Numerical checks confirmed successive node activation and repeated laps in both axon types at default and extreme geometries. At the default geometry, the mature lap period is about 12.87 ms without myelin and 10.76 ms with myelin. Refining the myelinated cable grid retained the same sequence and lap timing. Offline Chrome passed both modes, ordinary and one-way stimulation, node selection, and layout down to 320 px. The standalone and hosted copies have identical model and UI scripts.
+
+### Paired pulses and space–time plot
+
+- **Stimulate twice** schedules a second ordinary pulse on the model clock. The interval is entered in milliseconds between pulse onsets. Pause and historical playback leave the schedule intact, while reset discards it. At default sealed geometry, 1 ms gives one propagated spike in both axon types and 8 ms gives two.
+- The collapsible **Space–time plot** displays the voltage history with time along the horizontal axis, distance along the vertical axis, the pulse onsets, and the playback cursor. In a ring, a forward track reaching the top reappears at the bottom. The plot uses the same bounded voltage samples as the other views. The full public source is `265c4ae3060a42c9f4ae844b15d872c218bbc2de`.
+- Published in `b794ae4f68727463b7d3a1314a425ca9f8beee30`. Pages run `44092132239` succeeded. The live academic catalogue contains the revised link description, and the canonical simulator HTML matches the reviewed source.
+
+## 2026-11-17 Passive cable equation simulator
+
+- Added an offline-capable teaching simulator at `/simulations/passive-cable-equation/` under Biophysics and qualitative reasoning. The finite sealed cable supports a signed central current pulse and conductance-driven EPSP/IPSP inputs. The probe, geometry, attenuation curve, finite-cable steady reference, voltage traces, spatial snapshot, and peak readings expose passive spread. The public standalone source is `150f7b8cf8285506e4b30a4d25fa1e0a47734aa7`.
+- Numerical checks verified symmetry, linear scaling for injected current, polarity and driving-force scaling for the EPSP/IPSP, convergence, and agreement with the analytical steady solution. Offline Chrome passed all three modes, geometry and probe changes, keyboard playback and scrub, and 320–1280 px layout. The web copy adds only academic navigation and the existing favicon.
+- Published in `7a54058342de27855499f86288a19488c143427e`. Pages run `44097435460` succeeded. Live Chrome verified both simulator links, the passive controls, and attenuation readings.
+- Added the Action Potential Propagation Simulator and Passive Cable Equation Simulator immediately after the Fall 2026 Calendar in NSCI 351 Blackboard. Both were verified visible to students.
+
+### Passive cable space–time plot
+
+- Added a signed voltage heatmap with time on the horizontal axis and position on both sides of the injection site on the vertical axis. Warm colors show depolarization, cool colors show hyperpolarization, and the color scale starts at ±10 mV and expands symmetrically for larger responses. Guides follow the playback cursor and selected probe. The model code remains identical. The source revision is `bfacd57040d13e340890ec6efe4eeffb44975234`.
+- Checked signed color mapping, bilateral symmetry, cursor updates, probe placement, and narrow layout. The standalone and public copies use identical scripts.
+- Published in `fe970b8ba9655e57e10e82a24c599fa7f26ddfea`. Pages run `44105038802` succeeded. The live catalogue and exact simulator bytes were verified.
+- Published Additional NSCI 351 Simulators in Blackboard directly after the two existing simulator links. It is visible to students and contains seven additional verified URLs.
+
+## 2026-11-09 William & Mary Applied Science profile review
+
+- Reviewed the live Applied Science faculty profile against the current public research and teaching pages, CV, and course information. Prepared a Word proposal outside the repository with replacement copy and editor notes. It leads with the NSF-supported SynGAP/PSD-95 project and updates the course reference to NSCI 351 and the current materials.
+- The October mini CV treats Associate Chair as a past role, while the department profile and faculty roster still list it. Confirm the title, public phone, and office before a university website edit. The proposal was rendered and reviewed as two pages. No live website content was changed or submitted.
+
+## 2026-11-19 NSF feature on the homepage
+
+- Published the requested William & Mary NSF research article link as a short Research news paragraph after the lab overview in `_pages/about.md`. No other public files changed.
+- Source commit `b9f8d60bf33c6658ab1e94b644399e5513de95e1`; [Pages run 44578726773](https://github.com/gregconradismith/gregconradismith.github.io/actions/runs/44578726773) succeeded and the live homepage was verified against the exact target URL. No blockers.
+
+## 2026-12-05 Course blog links
+
+- Updated the Computational Neuroscience and Science & Authority links in `_pages/teaching.md` to their live public GitHub Pages blogs: `/computational-neuroscience-blog/` and `/science-and-authority-blog/`. Updated the same two URL literals in the historical importer without rerunning it.
+- Teaching commit `283f705` passed Pages run `47532144171`. Chrome followed both live links and verified the expected course URLs/titles. No local Jekyll build for these link-only changes.
+- Greg explicitly approved all three prepared CV link corrections. The private CV publishing workflow `47548490580` succeeded and published the stable full/mini PDFs in `e2962db`. The dated CV's hyperlink-only correction was published in `2ed3d96` and preserved by the later update.
+- Pages run `47548612621` succeeded. All three live PDFs returned HTTP 200 and matched their published Git blobs; page counts remain 27/4/26. Each contains both new course targets and neither old target. The dated copy retains identical text, metadata and rendering; live SHA-256 `3f09383d10d78493bf8cb67270a4e91dd054dd3679c08f70f941cabef16311cf`.
+- Neuroscience, Applied Science/CDSP and CAMS faculty profiles, plus the 2023 W&M News feature, need CMS editor corrections. The News article's expired custom domain now redirects to unrelated gambling content. Exact pages/current targets/replacements are in `.codex/course-link-audit.md`. No editor access is available here. CV publication is complete; university edits remain pending.
+
+
+## 2026-12-07 Ideation biomathematics article on Teaching
+
+- Added Joseph McClain's "Almost Like Magic" (Ideation, Fall 2011, pp. 6-9) at the bottom of `_pages/teaching.md`, immediately below CSHL, as requested. Includes a short description, the supplied PDF at `/files/ideation-2011-almost-like-magic.pdf`, and the verified W&M full-issue URL `https://media.wm.edu/content/wm/ideation/2011-fall-ideation.pdf#page=6`. No standalone HTML version was found.
+- The supplied five-page PDF (cover plus article pages 6-9) was copied without modification and visually reviewed. SHA-256: `324f295eb16521ec4ed0984bada7db0e3bf3ab8af7ec3490a788e4b9df74bdcc`. The official online issue was downloaded successfully and matching article text checked. Source placement/link checks and `git diff --check` passed; no local Jekyll build for this text/link addition, per existing instruction.
+- Published source/PDF in `ff5aafced3451de541bc7114df1900e86c8942af`. GitHub Pages run `47900448244` completed its build, status-report, and deployment jobs successfully. The overall run retains the inconsistent conclusion `startup_failure`, although its build, status-report, and deploy jobs all completed successfully without a retry. Rechecked after Greg shared the workflow notification: the article remains visible below CSHL, and the live PDF still matches the published SHA-256. No cause for the inconsistent run-level conclusion has been established. Live HTML verified the article below CSHL and both link targets; the public PDF returned HTTP 200 and matched the reviewed local file byte for byte. Existing unrelated handoff edits were preserved and excluded from the publication commit. Historical WordPress importer was not rerun.
+
+
+## 2026-12-07 Explicit Pages workflow and deployment status
+
+- Greg requested a fix for the misleading failure notification. The old run `47900448244` still has run-level `startup_failure` despite successful build/report/deploy jobs; no editable repository workflow existed because Pages used the GitHub-managed `dynamic/pages/pages-build-deployment` workflow. The underlying GitHub inconsistency was not diagnosed as a Jekyll/source error.
+- Published `.github/workflows/pages.yml` and README publishing instructions in `be8ff6b94b4b24aebbf9615dadcaade86b02465d`. Switched the repository Pages `build_type` from `legacy` to `workflow` using the API. Keep Pages configured for GitHub Actions. The workflow runs on main pushes and manual dispatch, serializes deployments without cancelling an active one, uses read-only build permissions and deploy-only Pages/OIDC write permissions, and pins verified official action commits.
+- Retained the exact former Jekyll builder container (`ghcr.io/actions/jekyll-build-pages:v1.0.13`) and existing site configuration, Gemfile, content, and github-pages environment branch policies. Deployment requires a successful build; no errors are suppressed. No local Jekyll build was run, per standing instruction.
+- Verification: actionlint v1.7.12 (download checksum verified) and `git diff --check` passed. New run `47913164309` finished with overall `success`, build `success`, and deploy `success`. Only this explicit push workflow ran for the commit; no duplicate legacy run. Pages API confirms `build_type=workflow` and `status=built`.
+- Live homepage and Teaching page returned HTTP 200, with identical parsed visible text and link targets before/after migration. The Ideation article remains below CSHL, and the live PDF is byte-identical to its prior deployment and repository copy. Existing Node-20-action/Gemfile compatibility warnings are nonfatal and unrelated; the successful run retains them. Existing unrelated local handoff edits were preserved. No outstanding deployment work or blockers; the earlier failed historical run remains in history.
 
 
 ## 2026-12-08 Science & Authority repository and Pages URLs
